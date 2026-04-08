@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USGBC Kiro IDE Workshop — Participant Handout</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #4f46e5;
+    --accent-light: #eef2ff;
+    --green: #22c55e;
+    --code-bg: #f3f4f6;
+    --card-bg: #fafafa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+  h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 1.2rem; margin-top: 1.8rem; margin-bottom: 0.6rem; color: var(--accent); }
+  h4 { font-size: 1.05rem; margin-top: 1.4rem; margin-bottom: 0.5rem; }
+  p, li { margin-bottom: 0.4rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* Info table at top */
+  .info-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .info-table td { padding: 0.4rem 0.8rem; border: 1px solid var(--border); }
+  .info-table td:first-child { font-weight: 600; width: 120px; background: var(--accent-light); }
+
+  /* Generic tables */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--accent-light); font-weight: 600; }
+
+  /* Code blocks */
+  .code-wrapper {
+    position: relative;
+    margin: 0.8rem 0 1.2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .code-wrapper pre {
+    background: var(--code-bg);
+    padding: 1rem 1rem 1rem 1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .code-wrapper code {
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .copy-btn:hover { opacity: 1; }
+  .copy-btn.copied { background: var(--green); }
+
+  /* Inline code */
+  code:not(pre code) {
+    background: var(--code-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.88em;
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+  }
+
+  /* Checkbox steps */
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    margin: 0.3rem 0;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .step:hover { background: var(--accent-light); }
+  .step.completed { background: #f0fdf4; }
+  .step.completed .step-content { text-decoration: line-through; color: var(--muted); }
+
+  .step input[type="checkbox"] { display: none; }
+  .step .check-box {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: all 0.2s;
+    font-size: 14px;
+    user-select: none;
+  }
+  .step.completed .check-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .step .step-content { flex: 1; }
+  .step .step-content .code-wrapper { text-decoration: none !important; }
+
+  /* Progress bar */
+  .progress-bar-container {
+    background: var(--border);
+    border-radius: 999px;
+    height: 8px;
+    margin: 0.5rem 0 0.2rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+
+  /* Card style for reference sections */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+  }
+
+  /* Tree diagram */
+  .tree { font-family: 'Fira Code', monospace; font-size: 0.85rem; white-space: pre; }
+
+  /* Stretch label */
+  .stretch-label {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* Bullet lists inside steps */
+  .step-content ul { margin: 0.3rem 0 0.3rem 1.2rem; }
+  .step-content li { margin-bottom: 0.2rem; }
+
+  @media print {
+    body { max-width: 100%; padding: 1rem; }
+    .copy-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>USGBC Kiro IDE Workshop</h1>
+<p style="color:var(--muted); margin-bottom:1.5rem;">Accelerating Development with Kiro IDE — Participant Handout</p>
+
+<table class="info-table">
+  <tr><td>Workshop</td><td>Accelerating Development with Kiro IDE</td></tr>
+  <tr><td>Duration</td><td>4 Hours (9:30 AM – 1:30 PM ET)</td></tr>
+  <tr><td>Format</td><td>Guided walkthrough &amp; hands-on experimentation</td></tr>
+</table>
+
+<h2>Agenda</h2>
+<table>
+  <thead><tr><th>Time</th><th>Block</th></tr></thead>
+  <tbody>
+    <tr><td>9:30 – 10:00</td><td>Welcome, Setup &amp; Steering Files</td></tr>
+    <tr><td>10:00 – 11:00</td><td><strong>Module 1:</strong> Dev Workflow Overhead</td></tr>
+    <tr><td>11:00 – 11:10</td><td>Break</td></tr>
+    <tr><td>11:10 – 12:00</td><td><strong>Module 2:</strong> QA Test Case Creation</td></tr>
+    <tr><td>12:00 – 12:15</td><td>Break</td></tr>
+    <tr><td>12:15 – 1:00</td><td><strong>Module 3:</strong> Documentation &amp; Release Notes</td></tr>
+    <tr><td>1:00 – 1:15</td><td>End-to-End Demo</td></tr>
+    <tr><td>1:15 – 1:30</td><td>Q&amp;A &amp; Next Steps</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<!-- ============ QUICK SETUP ============ -->
+<h2>Quick Setup Checklist</h2>
+<div id="setup-progress"></div>
+<div id="setup-steps">
+
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-1"><label class="check-box" for="setup-1"></label>
+  <div class="step-content">Open the Kiro IDE and open a project from a new local directory</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-2"><label class="check-box" for="setup-2"></label>
+  <div class="step-content">Clone the forked GitHub repo into the new Kiro project using the IDE terminal</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-2"><label class="check-box" for="setup-2"></label>
+  <div class="step-content">Run the project locally using <code>npm install</code> then <code>npm run start</code> in the root directory</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-3"><label class="check-box" for="setup-3"></label>
+  <div class="step-content">Confirm MCP Server connection: Atlassian (Jira) — complete OAuth in browser</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-4"><label class="check-box" for="setup-4"></label>
+  <div class="step-content">Confirm MCP Server connection: GitHub — authenticate with PAT (Personal Access Token)</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-5"><label class="check-box" for="setup-5"></label>
+  <div class="step-content">Verify: In Vibe mode, type <code>"List existing user stories in Jira"</code> in Kiro chat → Jira responds</div>
+</div>
+<div class="step" data-group="setup">
+  <input type="checkbox" id="setup-6"><label class="check-box" for="setup-6"></label>
+  <div class="step-content">Verify: In Vibe mode, type <code>"List recent commits on the repo XXX"</code> in Kiro chat → GitHub responds</div>
+</div>
+
+</div>
+
+<hr>
+
+<!-- ============ MODULE 1 ============ -->
+<h2>Module 1 Exercises — Dev Workflow Overhead</h2>
+<div class="progress-bar-container"><div class="progress-bar" id="mod1-bar"></div></div>
+<div class="progress-text" id="mod1-text">0 / 10 completed</div>
+
+<h3>Explore Activities</h3>
+<h4>Steering Files</h4>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-1"><label class="check-box" for="m1-1"></label>
+  <div class="step-content">
+    <strong>1.</strong> Generate steering files from existing application: select "Generate Steering Docs" under AGENT STEERING &amp; SKILLS in the Kiro console. Kiro will explore your existing repo and generate three steering files:
+    <ul>
+      <li><strong>product.md:</strong> Defines your product's purpose, target users, core features, and business goals.</li>
+      <li><strong>structure.md:</strong> Describes file organization, naming conventions, and architectural decisions.</li>      
+      <li><strong>tech.md:</strong> Documents your chosen frameworks, libraries, and technical constraints.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-2"><label class="check-box" for="m1-2"></label>
+  <div class="step-content">
+    <strong>2.</strong> Review the newly generated steering files, make updates as needed manually or via Kiro chat.
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Amend the tech.md file with best practices for using Angular
+that are represented in our project repository</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-3"><label class="check-box" for="m1-3"></label>
+  <div class="step-content">
+    <strong>3.</strong> Create a new steering file at the workspace level called "testing-standards". Paste in the content below:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code># Testing Standards
+
+## Framework &amp; Runner
+- Karma + Jasmine (configured via `angular.json` → `@angular/build:karma`)
+- TypeScript test config: `tsconfig.spec.json` (extends base, includes `src/**/*.spec.ts`)
+- Run tests: `npm test` from `usgbc-angular-tailwind-dashboard/`
+
+## File Naming &amp; Placement
+- Test files live alongside the source file they test
+- Naming: `{name}.component.spec.ts`, `{name}.service.spec.ts`, `{name}.pipe.spec.ts`
+- One spec file per source file — no shared/combined spec files
+
+## What to Test
+
+### Components
+- Creation (`should create`)
+- `@Input` binding: set inputs and verify rendered output or internal state
+- `@Output` events: trigger actions and assert emitted values via `spy`
+- Computed properties / getters (e.g., `variantClasses` on AlertComponent)
+- Conditional rendering: verify DOM elements appear/disappear based on state
+- User interactions: use `fixture.nativeElement.querySelector` + `.click()` / `dispatchEvent`
+
+### Services
+- Initial state of BehaviorSubjects
+- State transitions after method calls (toggle, set, open, close patterns)
+- Observable emissions in correct order
+- Side effects (localStorage, DOM manipulation) via spies
+
+## Things to Avoid
+- Do NOT use `declarations` in `TestBed.configureTestingModule` — all components are standalone
+- Do NOT import `NgModule`-based testing utilities that conflict with standalone APIs
+- Do NOT test third-party library internals (ApexCharts, FullCalendar, amCharts, Swiper) — mock them
+- Do NOT write tests that depend on specific Tailwind CSS class names for pass/fail logic — classes are implementation detail
+- Do NOT leave `fdescribe` or `fit` (focused tests) in committed code</code></pre></div>
+  </div>
+</div>
+
+<h4>Vibe Mode</h4>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-4"><label class="check-box" for="m1-4"></label>
+  <div class="step-content">
+    <strong>4.</strong> Select Vibe mode from the Kiro chat and submit the following request to update the sidebar icon:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>In the sidebar component, replace the existing logo image and "TailAdmin" text with the text "USGBC". Keep the existing logo/icon SVG but change the adjacent brand name text from "TailAdmin" to "USGBC". Update both the expanded and collapsed sidebar states if they differ.</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-5"><label class="check-box" for="m1-5"></label>
+  <div class="step-content">
+    <strong>5.</strong> Follow up in Vibe mode and ask Kiro to remove the marketing component by submitting the following request:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Remove the marketing container at the bottom of the sidebar.</code></pre></div>
+  </div>
+</div>
+
+<h4>Spec Mode</h4>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-6"><label class="check-box" for="m1-6"></label>
+  <div class="step-content"><strong>6.</strong> Pick a Jira ticket from the sandbox (i.e. PROJ-456)</div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-7"><label class="check-box" for="m1-7"></label>
+  <div class="step-content">
+    <strong>7.</strong> Create a feature spec — In Spec mode, submit the prompt below. Use the 'Build a Feature' mode and start with 'Requirements':
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Create a feature spec for Jira ticket PROJ-XXX: [ticket title].
+Pull the full ticket details and acceptance criteria from Jira.</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-8"><label class="check-box" for="m1-8"></label>
+  <div class="step-content"><strong>8.</strong> Walk through all three phases — Requirements → Design → Tasks</div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-9"><label class="check-box" for="m1-9"></label>
+  <div class="step-content"><strong>9.</strong> Execute at least one task — Click Start on a task, watch the code generate, experiment with Kiro chat</div>
+</div>
+
+<div class="step" data-group="mod1">
+  <input type="checkbox" id="m1-10"><label class="check-box" for="m1-10"></label>
+  <div class="step-content">
+    <strong>10.</strong> <span class="stretch-label">Stretch</span> Create a new branch for your personal feature and PR via chat:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Create a feature branch called feature/MY-NAME-PROJ-XXX-DESCRIPTION
+and commit all current changes then push to GitHub.</code></pre></div>
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Create a pull request to main with a description summarizing the changes from the spec.</code></pre></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ============ MODULE 2 ============ -->
+<h2>Module 2 Exercises — QA Test Case Creation</h2>
+<div class="progress-bar-container"><div class="progress-bar" id="mod2-bar"></div></div>
+<div class="progress-text" id="mod2-text">0 / 7 completed</div>
+
+<h3>Explore Activities</h3>
+<h4>Skills</h4>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-1"><label class="check-box" for="m2-1"></label>
+  <div class="step-content">
+    <strong>1.</strong> Create a new test generator skill by prompting the Kiro chat (Vibe mode) then pasting in the content below to the SKILL.md file:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Create a placeholder for a new skill called 'qa-test-generator' under .kiro/skills/qa-test-generator/SKILL.md</code></pre></div>
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>---
+name: qa-test-generator
+description: Generate Jasmine unit tests for Angular standalone components, services, and pipes. Use when you want to quickly scaffold a spec file for a source file.
+---
+
+# Simple Test Generator
+
+Generate Jasmine unit tests for Angular 21 standalone components, services, and pipes.
+
+## How to Use
+
+Provide the source file path. Examples:
+- "Generate tests for `src/app/shared/components/ui/alert/alert.component.ts`"
+- "Write specs for `src/app/shared/services/theme.service.ts`"
+
+## Rules
+
+- One `.spec.ts` file per source file, placed alongside it
+- All components are standalone — use `imports`, never `declarations`
+- Mock heavy child components and all third-party libraries (ApexCharts, FullCalendar, amCharts, Swiper, flatpickr, prismjs)
+- No `fdescribe` or `fit` in output
+- Don't assert on Tailwind class names
+- Run `npm test` from `usgbc-angular-tailwind-dashboard/` to validate
+
+## What to Cover
+
+- Components: creation, `@Input` defaults and binding, `@Output` events, public methods, conditional rendering, user interactions
+- Services: creation, initial BehaviorSubject state, state transitions, toggle/set methods, side effects (spy on `localStorage`/`document`)
+- Pipes: creation, basic transform, edge cases
+
+## Templates
+
+### Component
+
+```typescript
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MyComponent } from './my.component';
+
+describe('MyComponent', () =&gt; {
+  let component: MyComponent;
+  let fixture: ComponentFixture&lt;MyComponent&gt;;
+
+  beforeEach(async () =&gt; {
+    await TestBed.configureTestingModule({
+      imports: [MyComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(MyComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () =&gt; {
+    expect(component).toBeTruthy();
+  });
+});
+```
+
+### Service
+
+```typescript
+import { TestBed } from '@angular/core/testing';
+import { MyService } from './my.service';
+
+describe('MyService', () =&gt; {
+  let service: MyService;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(MyService);
+  });
+
+  it('should be created', () =&gt; {
+    expect(service).toBeTruthy();
+  });
+});
+```
+
+### Pipe
+
+```typescript
+import { TestBed } from '@angular/core/testing';
+import { MyPipe } from './my.pipe';
+
+describe('MyPipe', () =&gt; {
+  let pipe: MyPipe;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({});
+    // inject dependencies if needed
+    pipe = new MyPipe();
+  });
+
+  it('should create', () =&gt; {
+    expect(pipe).toBeTruthy();
+  });
+});
+```
+
+## Validation
+
+After generating, read the source file to confirm all `@Input`, `@Output`, and public methods are covered. Run `npm test` to verify.</code></pre></div>
+  </div>
+  </div>
+</div>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-2"><label class="check-box" for="m2-2"></label>
+  <div class="step-content">
+    <strong>2.</strong> Invoke the test generator skill:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Generate a new test for adding new events to my calendar item.
+Include both structured test documentation and executable tests.</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-3"><label class="check-box" for="m2-3"></label>
+  <div class="step-content"><strong>3.</strong> Review the output — Review the generated <code>.spec.ts</code> file</div>
+</div>
+
+<h4>Hooks</h4>
+<p>Create a new hook to automatically generate tests when TypeScript files are saved.</p>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-4"><label class="check-box" for="m2-4"></label>
+  <div class="step-content">
+    <strong>4.</strong> Create an agent hook from the Kiro console and select 'Ask Kiro to create a hook'. Paste in the below:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>When a TypeScript source file is saved, check if a corresponding .spec.ts test file exists. If missing, create one with tests covering happy path, error cases, and edge cases. If it exists, add stubs for new untested exports. Follow the project's testing standards.</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-5"><label class="check-box" for="m2-5"></label>
+  <div class="step-content"><strong>5.</strong> Review the hook configuration</div>
+</div>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-6"><label class="check-box" for="m2-6"></label>
+  <div class="step-content"><strong>6.</strong> Navigate to the calendar component under <code>/src/app/pages/calender</code> and edit line 66 in <code>calender.component.ts</code> from 'Workshop' to 'Hackathon'. Save the file and the auto-test hook should trigger.</div>
+</div>
+
+<div class="step" data-group="mod2">
+  <input type="checkbox" id="m2-7"><label class="check-box" for="m2-7"></label>
+  <div class="step-content">
+    <strong>7.</strong> <span class="stretch-label">Stretch</span> Create a new skill using an existing skill published on kirohub.dev and GitHub.
+    <ul>
+      <li>Create a new skill under AGENT STEERING &amp; SKILLS in the Kiro console, choose to import a skill for the specific workspace.</li>
+      <li>Import a sample skill via GitHub:</li>
+    </ul>
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>https://github.com/anthropics/skills/tree/main/skills/frontend-design</code></pre></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ============ MODULE 3 ============ -->
+<h2>Module 3 Exercises — Documentation &amp; Release Notes</h2>
+<div class="progress-bar-container"><div class="progress-bar" id="mod3-bar"></div></div>
+<div class="progress-text" id="mod3-text">0 / 4 completed</div>
+
+<h3>Explore Activities</h3>
+
+<div class="step" data-group="mod3">
+  <input type="checkbox" id="m3-1"><label class="check-box" for="m3-1"></label>
+  <div class="step-content">
+    <strong>1.</strong> Set up an inline documentation hook by clicking '+' under Agent Hooks and selecting 'Ask Kiro to create a hook'. Enter in the prompt below:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Create a File Save hook for `src/**/*.ts`
+When a TypeScript source file is saved, ensure all exported functions and classes have JSDoc documentation. 
+Add missing docs following the project's documentation standards.
+Do not modify existing complete documentation.</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod3">
+  <input type="checkbox" id="m3-2"><label class="check-box" for="m3-2"></label>
+  <div class="step-content"><strong>2.</strong> Ensure all hooks are enabled. Either edit an existing TypeScript file in <code>/src</code> manually, or continue with the tasks from the previous Spec session in .kiro/specs/{feature}/tasks.md</div>
+</div>
+
+<div class="step" data-group="mod3">
+  <input type="checkbox" id="m3-3"><label class="check-box" for="m3-3"></label>
+  <div class="step-content">
+    <strong>3.</strong> Create a new steering file with standards for longer form documentation by clicking the '+' under AGENT STEERING &amp; SKILLS in the Kiro console and selecting the specific workspace. Create a file called 'doc-authoring-standards' and paste in the content below:
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>---
+inclusion: manual
+---
+
+# Doc Authoring Standards — README & Release Notes
+
+These standards apply to project-level documentation such as `README.md` and changelog/release note entries. 
+
+## General Principles
+
+- Every sentence should carry weight — remove filler, marketing fluff, and generic statements
+- Write for the reader who has zero context about the project
+- Use concrete details (routes, component names, commands) over vague descriptions
+- Keep sections scannable: short paragraphs, bullet lists, and tables over walls of text
+- Test your docs mentally: could a new contributor follow them without asking questions?
+
+## README Structure
+
+Follow this section order. Omit sections that don't apply, but don't invent new top-level sections without good reason.
+
+1. Title and one-line description
+2. Screenshot or demo link (if available)
+3. Feature overview — bullet list of what the project ships
+4. Prerequisites and installation
+5. Development commands (start, build, test)
+6. Feature-specific sections (one per major feature, added as features land)
+7. Changelog (most recent first)
+
+## Writing a Feature Section
+
+When adding a new feature to the README:
+
+- Start with a 1–2 sentence summary of what the feature does and how it's built
+- Follow with a bullet list of user-facing capabilities (drag-and-drop, inline creation, etc.)
+- Include a component/file reference table if the feature spans multiple files — columns: Component, Path, Purpose
+- End with the route path and where it's accessible in the UI
+- Mention the feature in the existing feature overview list so it's discoverable in two places
+- Don't document internal implementation details (BehaviorSubject plumbing, private methods) — link to code instead
+
+## Writing Changelog / Release Note Entries
+
+- Use the format: `### vX.Y.Z (YYYY-MM-DD)`
+- Group changes by type using labels: `New Feature`, `Enhancement`, `Bug Fix`, `Breaking Change`, `Deprecation`, `Upgrade`, `Cleanup`
+- Lead each entry with the label in bold, then a colon, then a concise description
+- Write entries from the user's perspective — what changed for them, not what files were touched
+- For breaking changes, include a migration path or link to one
+- Keep entries to one line each; link to a PR or issue for details
+- Most recent version goes at the top of the changelog
+
+## Collaborative Authoring Workflow
+
+When co-authoring docs with a user, follow these stages:
+
+### Stage 1 — Context Gathering
+
+- Ask: what type of doc, who's the audience, what impact should it have?
+- Encourage the user to dump all context (background, constraints, related discussions) before organizing
+- Ask 5–10 clarifying questions once the initial dump is done
+- Move on when edge cases and trade-offs can be discussed without needing basics explained
+
+### Stage 2 — Refinement & Structure
+
+- Build the doc section by section, starting with whichever section has the most unknowns
+- For each section: ask clarifying questions → brainstorm 5–20 candidate points → let the user curate → draft → iterate with surgical edits
+- Use `strReplace` for edits — never rewrite the entire doc
+- After 3 iterations with no substantial changes on a section, ask if anything can be removed
+- When 80%+ of sections are done, re-read the full doc and check for redundancy, contradictions, and filler
+
+### Stage 3 — Reader Testing
+
+- Predict 5–10 questions a reader would realistically ask
+- If sub-agents are available, test each question with a fresh agent that only has the doc content
+- If not, provide the user with testing instructions for a fresh conversation
+- Fix any gaps where the reader agent misinterprets or can't answer
+- Doc is ready when a fresh reader consistently answers questions correctly
+
+## Things to Avoid
+
+- Don't duplicate information that already lives in steering files or code comments
+- Don't use superlatives or hype language ("best-in-class", "blazing fast")
+- Don't document every component prop or service method in the README — that's what JSDoc and the code are for
+- Don't leave placeholder text (`[TBD]`, `TODO`) in committed docs
+- Don't add author names or dates in the doc body — that's what git history is for
+- Don't create summary docs or process logs unless the user explicitly asks for them
+
+</code></pre></div>
+  </div>
+</div>
+
+<div class="step" data-group="mod3">
+  <input type="checkbox" id="m3-4"><label class="check-box" for="m3-4"></label>
+  <div class="step-content">
+    <strong>4.</strong> Reference the new steering file in the chat by using the <code>#doc-standards</code> label in the Kiro chat (may need to restart Kiro) and prompt Kiro to generate a new readme for the Kanban feature: 
+    <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>
+Generate a new readme file specific to the kanban feature in the project root. Ensure you're following the standards outlined in #doc-standards. </code></pre></div>
+  </div>
+</div>
+
+
+
+<div class="step" data-group="mod3">
+  <input type="checkbox" id="m3-5"><label class="check-box" for="m3-5"></label>
+  <div class="step-content"><strong>5.</strong> <span class="stretch-label">Stretch</span> Create a skill to generate release notes incorporating completed tickets in Jira and merged PRs from your GitHub repo.</div>
+</div>
+
+<hr>
+
+<p style="margin-top:2rem; color:var(--muted); font-style:italic;">Keep this handout as your reference. All configurations are copy-paste ready.</p>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// Copy code to clipboard
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code');
+  const text = code.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+// Checkbox state management with localStorage persistence
+const STORAGE_KEY = 'kiro-workshop-progress';
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch { return {}; }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function updateProgress(group) {
+  const steps = document.querySelectorAll(`.step[data-group="${group}"]`);
+  const checked = document.querySelectorAll(`.step[data-group="${group}"].completed`);
+  const total = steps.length;
+  const done = checked.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  const bar = document.getElementById(`${group}-bar`);
+  const text = document.getElementById(`${group}-text`);
+  if (bar) bar.style.width = pct + '%';
+  if (text) text.textContent = `${done} / ${total} completed`;
+}
+
+function initCheckboxes() {
+  const state = loadState();
+  const steps = document.querySelectorAll('.step');
+
+  steps.forEach(step => {
+    const cb = step.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+
+    // Restore state
+    if (state[cb.id]) {
+      cb.checked = true;
+      step.classList.add('completed');
+      step.querySelector('.check-box').textContent = '✓';
+    }
+
+    // Click handler on the check-box label
+    step.querySelector('.check-box').addEventListener('click', (e) => {
+      e.preventDefault();
+      cb.checked = !cb.checked;
+      const s = loadState();
+
+      if (cb.checked) {
+        step.classList.add('completed');
+        step.querySelector('.check-box').textContent = '✓';
+        s[cb.id] = true;
+      } else {
+        step.classList.remove('completed');
+        step.querySelector('.check-box').textContent = '';
+        delete s[cb.id];
+      }
+
+      saveState(s);
+      updateProgress(step.dataset.group);
+    });
+  });
+
+  // Initial progress counts
+  ['setup', 'mod1', 'mod2', 'mod3'].forEach(updateProgress);
+}
+
+document.addEventListener('DOMContentLoaded', initCheckboxes);
+</script>
+
+</body>
+</html>
